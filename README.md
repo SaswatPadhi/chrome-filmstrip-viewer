@@ -1,28 +1,61 @@
+<div align="center">
+
+<img src="docs/icon.png" width="96" height="96" alt="">
+
 # Filmstrip Viewer for Local Folders
 
-A small Chrome extension that turns Chrome's local folder pages (`file:///…/`) into a
-thumbnail grid and opens images in a viewer with a filmstrip along the bottom,
-in the spirit of the classic gThumb browser/viewer. It can also crop, rotate, flip
-and resize pictures and save them next to the originals, and the Delete key moves
-pictures to the Trash.
+**A gThumb-style image browser for Chrome's local folder pages.**<br>
+Thumbnail grids, a viewer with a filmstrip, quick crops and Delete to the Trash, all on your machine.
 
-Everything happens on your machine. The extension has no network access. It only
-changes files when you save, overwrite or delete, and only in folders you allowed
-(or through the optional Trash helper you install yourself).
+[![Version](https://img.shields.io/github/manifest-json/v/SaswatPadhi/chrome-filmstrip-viewer?label=version)](manifest.json)
+![Manifest V3](https://img.shields.io/badge/manifest-V3-4285F4?logo=googlechrome&logoColor=white)
+![Works in Chrome, Chromium and Thorium](https://img.shields.io/badge/works%20in-Chrome%20%C2%B7%20Chromium%20%C2%B7%20Thorium-1a73e8)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
+![Runs 100% locally](https://img.shields.io/badge/runs-100%25%20locally-2ea44f)
+
+<img src="docs/screenshot-viewer.jpg" alt="The viewer showing a northern-lights picture, with the folder's other pictures in a filmstrip along the bottom">
+
+</div>
+
+## Features
+
+- **Folder view**: open any folder in Chrome, e.g. `file:///home/you/Pictures/`, to get a
+  thumbnail grid with sub-folders first. Sort by name, date, size or type, and resize the
+  thumbnails.
+- **Viewer with a filmstrip**: zoom, pan, rotate, slideshow and fullscreen, with the folder's
+  other pictures along the bottom. Pictures opened from your file manager get a window of
+  their own.
+- **Crop, rotate, flip and resize**: save a copy next to the original or overwrite it. JPEGs
+  keep their camera data.
+- **Delete to the Trash, with Undo**: the same Trash as GNOME, KDE and other file managers,
+  through a small optional helper.
+- **Keyboard shortcuts** for everything, much like gThumb's.
+- **Private**: no network access. Files change only when you save, overwrite or delete, and
+  only in folders you allowed (or through the Trash helper you install yourself).
+
+<p align="center">
+  <img src="docs/screenshot-grid.jpg" width="49%" alt="Folder view: a grid of landscape thumbnails with two sub-folders first">
+  <img src="docs/screenshot-crop.jpg" width="49%" alt="Crop editor: a square crop box with handles over a sunrise picture">
+</p>
 
 ## Install
 
-1. Unzip this folder somewhere permanent, e.g. `~/.local/share/filmstrip-viewer`.
-   Chrome loads the extension from that folder, so don't delete it afterwards.
+1. Get the code and keep it somewhere permanent, because Chrome loads the extension from
+   that folder:
+   ```sh
+   cd ~/.local/share
+   git clone https://github.com/SaswatPadhi/chrome-filmstrip-viewer.git
+   ```
+   Or download the ZIP from the green **Code** button above and unzip it.
 2. Open `chrome://extensions` and switch on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the `filmstrip-viewer` folder.
+3. Click **Load unpacked** and pick that folder.
 4. Click **Details** on the new extension and switch on **Allow access to file URLs**.
    Without this step the extension can't see local files and does nothing.
-5. Optional, for Delete → Trash: open a terminal in this folder and run
-   `./install-trash-helper.sh` (see "Deleting" below).
+5. Optional, for Delete → Trash: open a terminal in the folder and run
+   `./install-trash-helper.sh` (see [Deleting](#deleting)).
 
-To update to a new version, replace the folder's contents and click the reload
-arrow on the extension's card in `chrome://extensions`.
+To update, run `git pull` in the folder (or replace its contents with a new download) and
+click the reload arrow on the extension's card in `chrome://extensions`.
 
 ## Use
 
