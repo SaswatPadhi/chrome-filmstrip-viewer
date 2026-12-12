@@ -12,6 +12,7 @@ Thumbnail grids, a viewer with a filmstrip, quick crops and Delete to the Trash,
 ![Works in Chrome, Chromium and Thorium](https://img.shields.io/badge/works%20in-Chrome%20%C2%B7%20Chromium%20%C2%B7%20Thorium-1a73e8)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
 ![Runs 100% locally](https://img.shields.io/badge/runs-100%25%20locally-2ea44f)
+[![License: MIT](https://img.shields.io/github/license/SaswatPadhi/chrome-filmstrip-viewer)](LICENSE)
 
 <img src="docs/screenshot-viewer.jpg" alt="The viewer showing a northern-lights picture, with the folder's other pictures in a filmstrip along the bottom">
 
@@ -187,3 +188,7 @@ using the same folder permission as saving.
   editing, catalogs or renaming.
 - Chrome won't let the viewer save in folders under `/run`, which is where Arch mounts
   USB drives (`/run/media/…`). The Trash helper still works there.
+
+## License
+
+[MIT](LICENSE)
