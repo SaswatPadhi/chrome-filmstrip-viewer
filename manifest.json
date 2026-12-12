@@ -2,10 +2,13 @@
   "manifest_version": 3,
   "name": "Filmstrip Viewer for Local Folders",
   "short_name": "Filmstrip Viewer",
-  "version": "1.3.0",
-  "description": "Thumbnail grid for local folders, an image viewer with a filmstrip along the bottom, and basic crop/rotate editing. Runs entirely on your machine.",
-  "permissions": ["storage", "nativeMessaging"],
+  "version": "1.4.0",
+  "description": "A gThumb-style photo browser for local folders: thumbnails, a filmstrip viewer, RAW, HEIC and video, photo info, file chores.",
+  "permissions": ["storage", "nativeMessaging", "offscreen", "unlimitedStorage"],
   "background": { "service_worker": "background.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "content_scripts": [
     {
       "matches": ["file:///*"],

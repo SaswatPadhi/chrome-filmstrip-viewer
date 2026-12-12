@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Registers the Filmstrip Viewer trash helper with Chrome, Chromium and Thorium for your user,
-# so the viewer's Delete key can move pictures to the Trash.
+# Registers the Filmstrip Viewer helper with Chrome, Chromium and Thorium for your user, so
+# the viewer can move pictures to the Trash, rename, move and copy them, turn JPEGs
+# losslessly and show files in your file manager.
 #
 #   ./install-trash-helper.sh [EXTENSION_ID]   install (the ID is worked out if omitted)
 #   ./install-trash-helper.sh --uninstall      remove it again
@@ -40,7 +41,7 @@ out, helper, ext_id, host = sys.argv[1:]
 with open(out, "w") as fh:
     json.dump({
         "name": host,
-        "description": "Filmstrip Viewer: move pictures to the Trash",
+        "description": "Filmstrip Viewer: Trash, rename, move, copy and turn pictures",
         "path": helper,
         "type": "stdio",
         "allowed_origins": [f"chrome-extension://{ext_id}/"],
@@ -55,4 +56,4 @@ if (( ! installed )); then
   exit 1
 fi
 echo "Extension ID: $ID  (should match the one shown in chrome://extensions)"
-echo "Done. Delete in the viewer now moves pictures to the Trash."
+echo "Done. The viewer can now use the Trash, rename, move, copy and turn files losslessly."
